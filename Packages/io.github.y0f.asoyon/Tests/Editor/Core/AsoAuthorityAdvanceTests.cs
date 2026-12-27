@@ -362,6 +362,51 @@ namespace Asoyon.Tests
             Assert.AreEqual(reason == AsoK.REASON_FAIL ? AsoK.PHASE_FAILED : AsoK.PHASE_ENDED, Phase(bag));
         }
 
+        // One round from the track on screen, whether shuffle goes on during it or it is picked with shuffle on.
+        [Test]
+        public void Advance_AShuffledPlaylistPlaysEveryTrackFromTheCurrentOne([Values(false, true)] bool picked, [Values(0, 4, 9)] int track)
+        {
+            for (int rng = 1; rng <= 50; rng++)
+            {
+                object[] bag = Instance();
+                Tracks(bag, 10);
+                C2Bag.I(bag)[AsoK.I_RNG] = rng;
+                if (picked) AsoAuthority.EditShuffle(bag, true);
+                Assert.AreEqual(AsoK.RES_OK, AsoAuthority.Apply(bag, A, AsoK.REQ_PLAY_TRACK, C2Bag.Ints(Media, 0, track), C2Bag.Doubles(), C2Bag.Objects()));
+                if (!picked) AsoAuthority.EditShuffle(bag, true);
+                bool[] played = new bool[10];
+                played[track] = true;
+                for (int i = 1; i < 10; i++)
+                {
+                    Next(bag);
+                    int now = C2Bag.I(bag)[AsoK.I_TRACK_INDEX];
+                    Assert.IsFalse(played[now], "rng " + rng + ": the playlist stops after " + i + " of 10 tracks");
+                    played[now] = true;
+                }
+                Next(bag);
+                Assert.AreEqual(AsoK.PHASE_ENDED, Phase(bag), "rng " + rng);
+            }
+        }
+
+        [Test]
+        public void Autoplay_AShuffledPlaylistDrawsItsOrder()
+        {
+            bool[] first = new bool[10];
+            for (int rng = 1; rng <= 200; rng++)
+            {
+                object[] bag = Instance();
+                Tracks(bag, 10);
+                C2Bag.Cfg(bag)[AsoK.CI_AUTOPLAY] = 2;
+                C2Bag.Cfg(bag)[AsoK.CI_AUTOPLAY_LIST] = 0;
+                C2Bag.I(bag)[AsoK.I_RNG] = rng;
+                C2Bag.I(bag)[AsoK.I_FLAGS] |= AsoK.F_SHUFFLE;
+                C2Bag.I(bag)[AsoK.I_PHASE] = AsoK.PHASE_IDLE;
+                AsoAuthority.Autoplay(bag);
+                first[C2Bag.I(bag)[AsoK.I_TRACK_INDEX]] = true;
+            }
+            CollectionAssert.DoesNotContain(first, false, "every track can be the first");
+        }
+
         [TestCase(2)]
         [TestCase(3)]
         [TestCase(5)]
