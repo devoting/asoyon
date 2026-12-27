@@ -37,7 +37,7 @@ If only the instance owner can unlock, nobody can in a public or group instance.
 | Add to the queue | Everyone | Control level, or everyone with **Others can still queue** |
 | Remove your own queue entry | Everyone | Everyone |
 | Remove other entries, reorder or clear the queue | Control level | Control level |
-| Add or remove subtitles, change the title | Whoever added the video, or lock level | The same |
+| Add or remove subtitles, change the title | Whoever added the video, or lock level. Whoever added a subtitle link can also remove it | The same |
 | Lock and unlock, reload for everyone | Lock level | Lock level |
 | Start a video again that failed for everyone | Everyone | Control level |
 | Give someone control | **Who can give control**, by default Master | The same |

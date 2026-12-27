@@ -35,7 +35,6 @@ FROM_ROOT = {"LICENSE.md": ("LICENSE", "462cc6e1a325d2f48808ce862ca1dcac")}
 REFERRING = {".prefab", ".asset", ".unity", ".mat", ".controller", ".overrideController", ".anim", ".playable", ".shadervariants"}
 
 
-
 class ReleaseError(Exception):
     pass
 
@@ -182,9 +181,9 @@ def release_notes(changelog, version):
     return body + "\n"
 
 
-def build(package_dir, out, version, repository="", tag="", require_notes=True):
+def build(package_dir, out, version, repository="", require_notes=True):
     package_dir, out = Path(package_dir), Path(out)
-    tag = tag or "v" + version
+    tag = "v" + version
     zip_name = f"{PACKAGE_NAME}-{version}.zip"
     url = f"https://github.com/{repository}/releases/download/{tag}/{zip_name}" if repository else ""
 
@@ -217,13 +216,12 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--version", required=True, help="semantic version, without a leading v")
     parser.add_argument("--repository", default="", help="owner/name on GitHub; empty leaves the url empty (dry run)")
-    parser.add_argument("--tag", default="", help="release tag; default v<version>")
     parser.add_argument("--out", default="dist")
     parser.add_argument("--package", default=str(PACKAGE_DIR))
     parser.add_argument("--allow-missing-notes", action="store_true")
     args = parser.parse_args(argv)
     try:
-        result = build(args.package, args.out, args.version.removeprefix("v"), args.repository, args.tag,
+        result = build(args.package, args.out, args.version.removeprefix("v"), args.repository,
                        not args.allow_missing_notes)
     except ReleaseError as error:
         print(f"error: {error}", file=sys.stderr)

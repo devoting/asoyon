@@ -45,7 +45,7 @@ Select a playlist or several videos to see **Fetch titles** and **Check links**.
 
 ## Start a playlist by itself
 
-On the tab **Playback** of the player, set **Start with** to **Playlist** and pick it. **Repeat** and **Shuffle** are on the same tab. As long as no playlist has started, **Repeat** on **All** plays the queue round, or a single video again. A queued video that failed or was skipped does not come back.
+On the tab **Playback** of the player, set **Start with** to **Playlist** and pick it. **Repeat** and **Shuffle** are on the same tab. As long as no playlist has started, **Repeat** on **All** loops the queue, or a single video. A queued video that failed or was skipped does not come back.
 
 The queue goes before the playlist. When the queue is empty, the playlist goes on where it was.
 

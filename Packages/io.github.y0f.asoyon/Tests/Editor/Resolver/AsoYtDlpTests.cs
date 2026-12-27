@@ -64,6 +64,14 @@ namespace Asoyon.Tests
         }
 
         [Test]
+        public void AVideoOfAPlaylistIsAskedForAlone()
+        {
+            const string url = "https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PL0123456789&index=3", alone = " -- \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\"";
+            StringAssert.EndsWith(alone, AsoYtDlp.ResolveArguments(url, 720));
+            StringAssert.EndsWith(alone, AsoYtDlp.CheckArguments(url));
+        }
+
+        [Test]
         public void ArgumentsKeepAUsableHeight()
         {
             StringAssert.Contains("[height<=?144]", AsoYtDlp.ResolveArguments("https://youtu.be/abc", 0));

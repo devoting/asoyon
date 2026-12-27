@@ -103,11 +103,6 @@ jobs:
       - name: Regenerate the generated files
         run: |
           foreach ($generator in 'AsoStrGenerator', 'AsoCoreProbeGenerator', 'AsoTrustedHostGenerator', 'AsoTitleDefGenerator') {
-            $source = "Packages/io.github.y0f.asoyon/Editor/Dev/$generator.cs"
-            if (-not (Select-String -Path $source -Pattern 'public static void Generate\(\)' -Quiet)) {
-              Write-Host "::warning file=$source::$generator has no Generate() yet; its output is not checked"
-              continue
-            }
             Tools/ci/unity.ps1 $generator -quit -nographics -executeMethod "Asoyon.Editor.$generator.Generate"
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }

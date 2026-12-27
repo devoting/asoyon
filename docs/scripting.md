@@ -1,6 +1,6 @@
 # Scripting
 
-Everything here is in the namespace `Asoyon`. The player is the behaviour `AsoPlayer` on the object `Sync` below the player. Drag `Sync` into a field of that type.
+The classes on this page are in the namespace `Asoyon`, and the constants of `AsoK` are in `Asoyon.Core`. The player is the behaviour `AsoPlayer` on the object `Sync` below the player. Drag `Sync` into a field of that type.
 
 ## Control the player
 
@@ -188,7 +188,7 @@ public class HttpsOnly : AsoUrlFilter
 }
 ```
 
-Add it to **Link filters** on the tab **Integrations**, or at runtime with `player._AddUrlFilter(filter)` and `player._RemoveUrlFilter(filter)`. It runs after the built-in filter, on the same client as a hook. A subtitle link that a viewer adds comes as `main`. Videos of a playlist are not filtered.
+Add it to **Link filters** on the tab **Integrations**, or at runtime with `player._AddUrlFilter(filter)` and `player._RemoveUrlFilter(filter)`. It runs after the built-in filter, on the same client as a hook. A subtitle link that a viewer adds comes as `main`. Videos of a playlist are not filtered, unless someone adds them to the queue.
 
 ## Udon Graph
 

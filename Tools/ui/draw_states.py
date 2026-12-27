@@ -4,7 +4,7 @@
 """Draws the pictures the screen shows without a video: the logo, with a sign beside it that tells the state.
 
 python draw_states.py     (needs pillow)
-The gray ones go into Tools/ui/icons/states and the package, the pink ones into the demo room.
+The gray ones go into the package, the pink ones into the demo room.
 """
 import re
 from pathlib import Path
@@ -183,6 +183,5 @@ def draw(state, colours):
 if __name__ == "__main__":
     for state in STATES:
         name = f"asoyon {state}.png"
-        for folder in (ROOT / "Tools/ui/icons/states", PACKAGE / "Runtime/Textures"):
-            draw(state, GRAY).save(folder / name, optimize=True)
+        draw(state, GRAY).save(PACKAGE / "Runtime/Textures" / name, optimize=True)
         draw(state, PINK).save(PACKAGE / "Samples/Demo/States" / name, optimize=True)

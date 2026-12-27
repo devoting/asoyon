@@ -14,7 +14,6 @@ namespace Asoyon.Editor
 {
     public static class AsoDevSkeleton
     {
-
         private static readonly string[] UdonAssemblies =
         {
             AsoAssets.Pkg + "/Runtime/Core/Asoyon.Core.asmdef",

@@ -76,7 +76,6 @@ namespace Asoyon.Editor
             values[AsoK.CI_QUEUE_PER_PLAYER] = config.queuePerPlayerLimit;
             values[AsoK.CI_ROLL_CALL_TIER] = (int)config.rollCallTier;
             values[AsoK.CI_LOCKED_ALLOWS_ENQUEUE] = Flag(config.lockedAllowsEnqueue);
-            values[AsoK.CI_QUEUE_REMOVE_ON_LEAVE] = Flag(config.queueRemoveOnLeave);
             values[AsoK.CI_TRANSFER_RULE] = (int)config.transferRule;
             values[AsoK.CI_OUT_TICKS] = config.timing.outTicks;
             values[AsoK.CI_MISS_LIMIT] = config.timing.missLimit;

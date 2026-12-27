@@ -217,7 +217,6 @@ namespace Asoyon
         public AsoDomainFilter domainFilterMode = AsoDomainFilter.Off;
         public string[] domainList = new string[0];
         public bool lockedAllowsEnqueue;
-        public bool queueRemoveOnLeave;
         public AsoTransferRule transferRule = AsoTransferRule.Open;
         public AsoTier rollCallTier = AsoTier.Master;
 

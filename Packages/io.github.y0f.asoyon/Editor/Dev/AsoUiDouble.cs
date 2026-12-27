@@ -81,6 +81,7 @@ namespace Asoyon.Editor
             this["AsoPlayer.Title"] = "";
             this["AsoSubtitles.SelectedTrack"] = -1;
             this["AsoSubtitles.Size"] = 1f;
+            this["AsoSubtitles.NeedsUntrustedUrls"] = Answer<string>(url => !url.StartsWith("https://gist.githubusercontent.com/", StringComparison.Ordinal));
             Queue();
             History();
             Lists();

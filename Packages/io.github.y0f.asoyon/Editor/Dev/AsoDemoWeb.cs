@@ -123,6 +123,7 @@ namespace Asoyon.Editor
         [MenuItem("Tools/asoyon/Dev/Export the demo room for the website")]
         public static void Export()
         {
+            if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             AsoUiText.Ensure();
             GameObject[] roots = EditorSceneManager.OpenScene(AsoDemoBuilder.ScenePath).GetRootGameObjects();
             Directory.CreateDirectory(Out);

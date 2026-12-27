@@ -356,7 +356,7 @@ namespace Asoyon.Editor
         // A filtered table hides rows, so a drop would land in an unexpected place.
         protected override bool CanStartDrag(CanStartDragArgs args)
         {
-            return !Filtered && (args.draggedItemIDs.All(id => id >> VideoBits > 0) || (args.draggedItemIDs.Count == 1 && !AsoPlaylistEdit.IsFixed(lists[args.draggedItemIDs[0] - 1])));
+            return !Filtered && (args.draggedItemIDs.All(id => id >> VideoBits > 0) || (args.draggedItemIDs.Count == 1 && lists.Length > 1 && !AsoPlaylistEdit.IsFixed(lists[args.draggedItemIDs[0] - 1])));
         }
 
         protected override void SetupDragAndDrop(SetupDragAndDropArgs args)

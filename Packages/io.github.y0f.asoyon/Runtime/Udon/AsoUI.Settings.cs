@@ -419,7 +419,7 @@ namespace Asoyon
             int text = -1;
             if (player.IsLive) text = AsoStr.SUBTITLES_NOTICE_LIVE;
             else if (used >= AsoK.SUB_URL_MAX) text = AsoStr.UI_SUB_FULL;
-            else if (link && AsoHost.InList(AsoHost.Host(_FieldText(F_SUBTITLE)), player.cfgTrustedHosts)) text = AsoStr.UI_SUB_TRUSTED;
+            else if (link && Utilities.IsValid(player.Subtitles) && !player.Subtitles.NeedsUntrustedUrls(_FieldText(F_SUBTITLE))) text = AsoStr.UI_SUB_TRUSTED;
             else if (link) text = AsoStr.UI_SUB_UNTRUSTED;
             else if (usable) text = fault;
             line.gameObject.SetActive(text >= 0);

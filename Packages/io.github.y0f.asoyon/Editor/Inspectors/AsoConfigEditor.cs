@@ -154,7 +154,6 @@ namespace Asoyon.Editor
             int entries = Mathf.Max(serializedObject.FindProperty("queueByteBudget").intValue / 200, 1);
             if (entries < serializedObject.FindProperty("queueCap").intValue) AsoGui.Help("About " + entries + " typical links fit in the size limit under Advanced, so the queue is full before it reaches this number.");
             Field("queuePerPlayerLimit", "Per person", "The most videos one person can have waiting. 0 means no limit");
-            Field("queueRemoveOnLeave", "Remove when someone leaves", "Take a person's waiting videos out of the queue when they leave");
             Field("historyCap", "Videos in the history", "How many played videos the history list keeps");
 
             AsoGui.Section("Quality", "Viewers can change this for themselves.");

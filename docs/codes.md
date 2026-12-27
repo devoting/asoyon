@@ -221,7 +221,7 @@ Your playlists have subtitles, but this screen has no text object to show them o
 
 ## ASO0030
 
-**A name on the allowlist is empty or double.** Warning. The build goes on.
+**A name on the allowlist is empty or listed twice.** Warning. The build goes on.
 
 The allowlist has an empty line or the same name twice. A name may be missing.
 
@@ -253,7 +253,7 @@ The player starts locked, and with these settings nobody who joins can unlock it
 
 ## ASO0034
 
-**A site in the link filter is no site name.** Error. The build stops.
+**An entry in the link filter is not a site name.** Error. The build stops.
 
 The filter compares the name of a site. This line is not such a name, for example because it is a whole link, so it matches nothing.
 

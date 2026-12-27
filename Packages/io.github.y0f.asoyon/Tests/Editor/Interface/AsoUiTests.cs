@@ -1608,7 +1608,8 @@ namespace Asoyon.Tests
         [Test]
         public void ASubtitleLinkSaysWhoCanLoadIt()
         {
-            twin.player.cfgTrustedHosts = new[] { "*.githubusercontent.com" };
+            // Video hosts have no say in where subtitles may come from.
+            twin.player.cfgTrustedHosts = new[] { "files.example" };
             ui._ShowPage(AsoUI.PG_ADD_SUBTITLE);
             Assert.IsFalse(Usable(AsoUI.K_SUB_ADD));
             Type(AsoUI.F_SUBTITLE, "files.example/a.srt");

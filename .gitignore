@@ -31,3 +31,6 @@ __pycache__/
 
 # The documentation site, built by Tools/site/build_site.py
 /_site/
+
+# A release zip built by hand
+/dist/

@@ -124,12 +124,9 @@ namespace Asoyon.Editor
         {
             string source = AssetDatabase.GetAssetPath(track.source);
             string text = Decode(File.ReadAllBytes(source), track.encoding, out _);
-            string output = track.file != null ? AssetDatabase.GetAssetPath(track.file) : "";
-            if (!output.StartsWith(Folder + "/", StringComparison.Ordinal))
-            {
-                AsoPlayerTextures.EnsureFolder("Subtitles");
-                output = AssetDatabase.GenerateUniqueAssetPath(Folder + "/" + Path.GetFileNameWithoutExtension(source) + ".txt");
-            }
+            AsoPlayerTextures.EnsureFolder("Subtitles");
+            // Each encoding has a file of its own, so that Undo and a copy of the video still find the text they had.
+            string output = Folder + "/" + Path.GetFileNameWithoutExtension(source) + " " + track.encoding + " " + AssetDatabase.AssetPathToGUID(source).Substring(0, 8) + ".txt";
             File.WriteAllText(output, text, new UTF8Encoding(false));
             AssetDatabase.ImportAsset(output);
             track.file = AssetDatabase.LoadAssetAtPath<TextAsset>(output);

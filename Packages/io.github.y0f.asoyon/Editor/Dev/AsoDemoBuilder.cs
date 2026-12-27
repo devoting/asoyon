@@ -25,7 +25,6 @@ namespace Asoyon.Editor
         public const string Folder = AsoAssets.Pkg + "/Samples/Demo";
         public const string ScenePath = Folder + "/Demo.unity";
 
-        public const string AtlasPath = Folder + "/Atlas.png";
         private const string Address = AsoAssets.Home;
         private const string ReflectionPath = Folder + "/Reflection.png";
         private const string DarkPath = Folder + "/Reflection Dark.png";
@@ -528,7 +527,7 @@ namespace Asoyon.Editor
             Light tube = Baked("Tube", LightType.Rectangle, new Vector3(2.9f, 3f, 0.2f), 0x5cb0e0, 17f);
             tube.transform.rotation = Quaternion.Euler(50f, -90f, 0f);
             tube.areaSize = new Vector2(5.6f, 0.16f);
-            // Behind the lip of the ceiling: one light on the pale side, one on the ceiling. 
+            // Behind the lip of the ceiling: one light on the pale side, one on the ceiling.
             foreach ((Vector3 spot, float turn, float wide) in new[] { (new Vector3(-3.44f, 3.5f, -0.375f), 90f, 4.5f), (new Vector3(-0.4f, 3.5f, -2.64f), 0f, 6f), (new Vector3(2.64f, 3.5f, -0.375f), -90f, 4.5f), (new Vector3(-0.4f, 3.5f, 1.89f), 180f, 6f) })
             {
                 foreach ((float tilt, float back, float strength) in new[] { (-38f, 0f, 14f), (-20f, 180f, 9f) })

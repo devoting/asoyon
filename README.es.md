@@ -20,15 +20,14 @@
 
 ## Qué hace
 
+<img align="right" src=".github/remote.jpg" width="240" alt="El mando de asoyon">
+
 - Reproduce vídeos y directos, y mantiene a todos en el mismo punto.
 - Listas de reproducción creadas en el editor, cola compartida, historial, repetición, modo aleatorio, bucle A-B y velocidad de reproducción.
 - Varias pantallas, vídeo 3D y 360, y una textura de vídeo compartida para otros shaders.
 - Controles propios para escritorio, VR y móviles, en 19 idiomas. Solo el inglés está revisado. Los demás son borradores que cada espectador puede elegir en los ajustes.
 - Una revisión de la escena antes de cada compilación. Un error detiene la compilación. Cada mensaje tiene un código, y la [lista de códigos](docs/codes.md) lo explica.
 - Incluye un mando opcional que cualquiera puede coger y pasar a otros.
-- Una sala de demostración opcional, aparte del reproductor.
-
-<img src=".github/remote.jpg" width="240" alt="El mando de asoyon">
 
 ## ¿Por qué asoyon?
 
@@ -74,6 +73,8 @@ Lo más rápido: pulsa **Add to Creator Companion** en el [sitio web](https://y0
 Los directos no se reproducen en el editor de Unity. Los enlaces de YouTube se reproducen ahí con el `yt-dlp` que instala el cliente de VRChat, así que abre el cliente una vez en ese ordenador.
 
 El menú también incluye variantes ya preparadas: con lista de reproducción, para directos, con tres pantallas, para mundos móviles y con una pantalla que se puede llevar en la mano. Sigue en [Primeros pasos](docs/getting-started.md).
+
+Para probar la sala de la imagen de arriba, importa el ejemplo **Demo scene** de asoyon en el Package Manager. El reproductor funciona sin ella.
 
 ## Integraciones
 

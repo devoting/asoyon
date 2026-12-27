@@ -48,6 +48,5 @@
 "TITLE.SET" = { level = "I", keys = ["media"], by = "the client that fetches" }
 "TITLE.ERROR" = { level = "W", keys = ["media", "error"], by = "the client that fetches" }
 
-
 "ROLL.CALL" = { level = "I", keys = ["nonce"], by = "the client that asks" }
 "ROLL.REPLY" = { level = "I", keys = ["id", "media", "state", "class", "err", "seeks"], by = "the client that asked" }

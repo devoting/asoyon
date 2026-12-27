@@ -3,6 +3,7 @@ using System.Text;
 using Asoyon.Editor;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEngine;
 
 namespace Asoyon.Tests
 {
@@ -98,11 +99,30 @@ namespace Asoyon.Tests
                     AsoSubtitleImport.Import(track, path);
                     Assert.AreEqual("ja", track.lang);
                     Assert.AreNotEqual("\u3053\u3093\u306b\u3061\u306f", track.file.text);
-                    string first = AssetDatabase.GetAssetPath(track.file);
+                    string garbled = track.file.text;
+                    TextAsset first = track.file;
                     track.encoding = AsoTextEncoding.ShiftJis;
                     AsoSubtitleImport.Convert(track);
                     Assert.AreEqual("\u3053\u3093\u306b\u3061\u306f", track.file.text);
-                    Assert.AreEqual(first, AssetDatabase.GetAssetPath(track.file), "the same copy is rewritten");
+                    Assert.AreEqual(garbled, first.text, "Undo and a copy of the video still use the first file");
+                    TextAsset second = track.file;
+                    AsoSubtitleImport.Convert(track);
+                    Assert.AreEqual(second, track.file, "the same encoding writes the same file again");
+
+                    // The steps of the inspector.
+                    AsoPlaylist list = new GameObject("List").AddComponent<AsoPlaylist>();
+                    list.entries = new[] { new AsoPlaylistEntry { subtitles = new[] { track } } };
+                    Undo.IncrementCurrentGroup();
+                    SerializedObject edited = new SerializedObject(list);
+                    edited.FindProperty("entries.Array.data[0].subtitles.Array.data[0].encoding").intValue = (int)AsoTextEncoding.Gbk;
+                    edited.ApplyModifiedProperties();
+                    Undo.RecordObject(list, "Read subtitles");
+                    AsoSubtitleImport.Convert(list.entries[0].subtitles[0]);
+                    Assert.AreNotEqual(second, list.entries[0].subtitles[0].file);
+                    Undo.FlushUndoRecordObjects();
+                    Undo.PerformUndo();
+                    Assert.AreEqual(AsoTextEncoding.ShiftJis, list.entries[0].subtitles[0].encoding);
+                    Assert.AreEqual(second, list.entries[0].subtitles[0].file);
                 }
                 finally
                 {

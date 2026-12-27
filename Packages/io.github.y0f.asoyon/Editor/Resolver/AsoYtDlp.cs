@@ -71,6 +71,13 @@ namespace Asoyon.Editor
             return true;
         }
 
+        // A YouTube link copied from a playlist names the playlist too, and yt-dlp would then answer for all of its videos.
+        private static string OneVideo(string url)
+        {
+            string video = AsoPlaylistLinks.YouTubeVideo(url.Trim());
+            return video.Length > 0 ? "https://www.youtube.com/watch?v=" + video : url.Trim();
+        }
+
         public static string ResolveArguments(string url, int maxHeight)
         {
             if (Plan(url) != PLAN_RESOLVE) throw new ArgumentException("Not a page URL that can be resolved.", nameof(url));
@@ -78,14 +85,14 @@ namespace Asoyon.Editor
             // Only options that the reduced build in the VRChat client accepts. It has no --no-playlist and no --no-warnings.
             return "--ignore-config --no-cache-dir"
                 + " -f \"(mp4/best)[height<=?" + maxHeight + "][height>=?64][protocol^=http]\""
-                + " --get-url -- \"" + url.Trim() + "\"";
+                + " --get-url -- \"" + OneVideo(url) + "\"";
         }
 
         // No format: the check asks whether the video exists, not which file would play.
         public static string CheckArguments(string url)
         {
             if (Plan(url) != PLAN_RESOLVE) throw new ArgumentException("Not a page URL that can be resolved.", nameof(url));
-            return "--ignore-config --no-cache-dir --get-url -- \"" + url.Trim() + "\"";
+            return "--ignore-config --no-cache-dir --get-url -- \"" + OneVideo(url) + "\"";
         }
 
         // Needs a full yt-dlp. The title is printed as JSON, because its escapes survive any code page.

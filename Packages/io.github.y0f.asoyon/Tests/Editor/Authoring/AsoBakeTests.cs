@@ -110,7 +110,6 @@ namespace Asoyon.Tests
             config.domainFilterMode = AsoDomainFilter.BlockList;
             config.domainList = new[] { "*.b.example", " " };
             config.lockedAllowsEnqueue = true;
-            config.queueRemoveOnLeave = true;
             config.transferRule = AsoTransferRule.Strict;
             config.rollCallTier = AsoTier.InstanceOwner;
             config.maxUrlLength = 700;
@@ -136,7 +135,7 @@ namespace Asoyon.Tests
                 { AsoK.CI_GRANT_TIER, AsoK.TIER_ALLOWLIST }, { AsoK.CI_DOMAIN_MODE, AsoHost.MODE_BLOCK }, { AsoK.CI_MAX_URL, 700 },
                 { AsoK.CI_MAX_SUB_URL, 100 }, { AsoK.CI_QUEUE_CAP, 11 }, { AsoK.CI_HISTORY_CAP, 12 }, { AsoK.CI_QUEUE_BYTES, 3000 },
                 { AsoK.CI_HISTORY_BYTES, 1500 }, { AsoK.CI_QUEUE_PER_PLAYER, 3 }, { AsoK.CI_ROLL_CALL_TIER, AsoK.TIER_INSTANCE_OWNER },
-                { AsoK.CI_LOCKED_ALLOWS_ENQUEUE, 1 }, { AsoK.CI_QUEUE_REMOVE_ON_LEAVE, 1 }, { AsoK.CI_TRANSFER_RULE, AsoK.TRANSFER_STRICT },
+                { AsoK.CI_LOCKED_ALLOWS_ENQUEUE, 1 }, { AsoK.CI_QUEUE_REMOVE_ON_LEAVE, 0 }, { AsoK.CI_TRANSFER_RULE, AsoK.TRANSFER_STRICT },
             };
             foreach (KeyValuePair<int, int> entry in expected) Assert.AreEqual(entry.Value, player.cfgI[entry.Key], "cfgI " + entry.Key);
             Assert.AreEqual(AsoK.CI_COUNT, expected.Count + 4, "the other four are timing constants");

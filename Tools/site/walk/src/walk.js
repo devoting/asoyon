@@ -28,6 +28,9 @@ const full = document.querySelector('.walk-full');
 const sound = document.querySelector('.walk-sound');
 const music = Object.assign(new Audio(), { loop: true, volume: 0.25, preload: 'none' });
 const touch = matchMedia('(pointer: coarse)').matches;
+// A browser that blocks storage throws, and then the choice lasts as long as the page.
+let quiet = false;
+try { quiet = localStorage.getItem('walk-sound') === 'off'; } catch {}
 
 // ?view=x,y,z,x,y,z,angle,light,seconds shows one still and nothing else: from where, at what, how wide in degrees, the state of
 // the light and the time. It is how the walk is compared with pictures from Unity.
@@ -69,7 +72,7 @@ async function begin() {
   // A browser lets sound start only from the click itself, so not after the room has loaded.
   if (!still) {
     music.src = new URL('walk/dreamland.mp3', location.href).href;
-    if (localStorage.getItem('walk-sound') !== 'off') music.play().catch(() => {});
+    if (!quiet) music.play().catch(() => {});
   }
   start.textContent = 'Loading the room';
   let room, pace;
@@ -77,6 +80,7 @@ async function begin() {
     [room, pace] = await Promise.all([load(gl, new URL('walk/', location.href).href, touch), still ? 0 : paced()]);
   } catch (error) {
     console.error(error);
+    music.pause();
     start.hidden = true;
     note.hidden = false;
     note.textContent = 'The room could not be loaded.';
@@ -84,6 +88,8 @@ async function begin() {
   }
   if (still) await room.sharpened;
   box.classList.add('walk-on');
+  // Phones take the graphics away from a page in the background. The start button brings the room back.
+  canvas.addEventListener('webglcontextlost', () => location.reload());
   if (!still) {
     canvas.focus();
     // The click on the start button still counts when the room loaded quickly. Otherwise a click on the room catches the mouse.
@@ -278,14 +284,15 @@ function run(room, pace) {
   music.addEventListener('pause', said);
   said();
   sound.addEventListener('click', event => {
-    localStorage.setItem('walk-sound', music.paused ? 'on' : 'off');
-    if (music.paused) music.play().catch(() => {});
+    quiet = !music.paused;
+    try { localStorage.setItem('walk-sound', quiet ? 'off' : 'on'); } catch {}
+    if (!quiet) music.play().catch(() => {});
     else music.pause();
     back(event);
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) music.pause();
-    else if (localStorage.getItem('walk-sound') !== 'off') music.play().catch(() => {});
+    else if (!quiet) music.play().catch(() => {});
   });
 
   if (document.fullscreenEnabled) {

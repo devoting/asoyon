@@ -8,7 +8,6 @@ using System.Linq;
 using UnityEditor;
 using UnityEditorInternal;
 using UnityEngine;
-using VRC.SDKBase;
 
 namespace Asoyon.Editor
 {
@@ -253,6 +252,7 @@ namespace Asoyon.Editor
             if (GUI.Button(new Rect(row.xMax - 80f, row.y, 80f, row.height), new GUIContent("Read again", "Press this after you edited the file")) || changed)
             {
                 serializedObject.ApplyModifiedProperties();
+                Undo.RecordObject(Playlist, "Read subtitles");
                 AsoSubtitleImport.Convert(Playlist.entries[entry].subtitles[i]);
                 Changed();
                 return true;
@@ -348,7 +348,7 @@ namespace Asoyon.Editor
 
         private void Command(string name, string tooltip, Action<AsoPlaylist> action, string warning)
         {
-            if (action == null || !GUILayout.Button(new GUIContent(name, tooltip))) return;
+            if (!GUILayout.Button(new GUIContent(name, tooltip))) return;
             if (warning != null && !EditorUtility.DisplayDialog(name, warning, "Continue", "Cancel")) return;
             action(Playlist);
             Changed();
@@ -363,8 +363,8 @@ namespace Asoyon.Editor
             {
                 if (GUILayout.Button("Generate mobile URLs from template"))
                 {
-                    Undo.RecordObject(Playlist, "Generate mobile URLs");
-                    ApplyTemplate(Playlist, template);
+                    serializedObject.ApplyModifiedProperties();
+                    AsoPlaylistEdit.MakeLinks(AsoPlaylistEdit.Rows(Playlist), template, false);
                     Changed();
                 }
             }
@@ -378,19 +378,6 @@ namespace Asoyon.Editor
         public static string FillTemplate(string template, string url)
         {
             return template.Trim().Replace("{encoded}", Uri.EscapeDataString(url)).Replace("{url}", url);
-        }
-
-        public static int ApplyTemplate(AsoPlaylist playlist, string template)
-        {
-            int filled = 0;
-            foreach (AsoPlaylistEntry entry in playlist.entries)
-            {
-                string url = AsoBakePlayer.Url(entry.url).Get();
-                if (url.Length == 0 || AsoBakePlayer.Url(entry.urlMobile).Get().Length > 0) continue;
-                entry.urlMobile = new VRCUrl(FillTemplate(template, url));
-                filled++;
-            }
-            return filled;
         }
 
         private static void Text(Rect rect, SerializedProperty text)

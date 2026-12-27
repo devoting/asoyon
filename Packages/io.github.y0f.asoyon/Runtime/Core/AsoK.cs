@@ -303,6 +303,7 @@ namespace Asoyon.Core
         public const int CI_QUEUE_PER_PLAYER = 18;
         public const int CI_ROLL_CALL_TIER = 19;
         public const int CI_LOCKED_ALLOWS_ENQUEUE = 20;
+        // Not used. It keeps the numbers after it as they are.
         public const int CI_QUEUE_REMOVE_ON_LEAVE = 21;
         public const int CI_TRANSFER_RULE = 22;
         public const int CI_OUT_TICKS = 23;

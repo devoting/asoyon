@@ -129,9 +129,6 @@ class BuildTests(unittest.TestCase):
         self.assertEqual({k: v for k, v in entry.items() if k != "zipSHA256"}, inside)
         self.assertEqual(json.loads((self.tree.root / "package.json").read_text(encoding="utf-8")), MANIFEST)
 
-    def test_a_tag_other_than_v_version_is_used_in_the_url(self):
-        self.assertIn("/download/release-1/", self.build(tag="release-1")["url"])
-
     def test_the_same_input_gives_the_same_bytes(self):
         first = self.build()["sha256"]
         self.assertEqual(first, self.build()["sha256"])

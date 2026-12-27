@@ -20,19 +20,18 @@
 
 ## What it does
 
-- Plays videos and live streams in sync for everyone.
-- Playlists made in the editor, a shared queue, a history, repeat, shuffle, A-B loop and playback speed.
-- Several screens, 3D and 360 video, and a shared video texture for other shaders.
-- Separate controls for desktop, VR and phones, in 19 languages. English is reviewed. The other languages are drafts that a viewer can choose in the settings.
-- A check of your scene before every build. An error stops the build. Each message has a code, and the [list of codes](docs/codes.md) explains it.
-- Comes with an optional remote that everyone can pick up and pass around.
-- An optional demo room, separate from the player.
+<img align="right" src=".github/remote.jpg" width="240" alt="The asoyon remote">
 
-<img src=".github/remote.jpg" width="240" alt="The asoyon remote">
+- Plays videos and live streams in sync for everyone.
+- Has playlists, a shared queue, history, repeat, shuffle, A-B loop and playback speed.
+- Shows the video on one or more screens, also in 3D and 360, and shares it with other shaders.
+- Gives desktop, VR and phones their own controls, in 19 languages. Only English is reviewed so far, the others are drafts.
+- Checks your scene before every build and explains what is wrong. [All messages](docs/codes.md)
+- Comes with a remote that you can put in your world, for everyone to pick up and pass around.
 
 ## Why asoyon?
 
-- **It keeps playing.** When the person who keeps the time leaves, someone else takes over. A video that fails for one viewer is tried again by itself while the others watch on.
+- **It keeps playing.** When the person whose player keeps everyone in sync leaves, someone else takes over. A video that fails for one viewer is tried again by itself while the others watch on.
 - **Everyone can watch.** A second link per video for Quest and phones, separate controls for desktop, VR and phones, and subtitles in the language each viewer picks. [Subtitles](docs/subtitles.md)
 - **You find mistakes before your visitors do.** Your scene is checked before every build, often with a button that fixes the problem. [Messages](docs/codes.md)
 - **It fits large worlds.** Viewers outside a room load nothing, playlists of thousands of tracks can be searched, and each of 24 actions has its own permission level. [Permissions](docs/permissions.md)
@@ -74,6 +73,8 @@ Fastest: press **Add to Creator Companion** on the [website](https://y0f.github.
 Live streams do not play in the Unity editor. YouTube links play there with the `yt-dlp` that the VRChat client installs, so start the client once on this computer.
 
 The menu also has presets with a playlist, for streams, with three screens, for mobile worlds and with a screen to carry around. [Getting started](docs/getting-started.md) goes on from here.
+
+To try the room from the picture above, import the **Demo scene** sample of asoyon in the Package Manager. The player works without it.
 
 ## Integrations
 

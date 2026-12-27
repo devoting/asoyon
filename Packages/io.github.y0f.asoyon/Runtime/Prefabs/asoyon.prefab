@@ -1240,7 +1240,6 @@ MonoBehaviour:
   domainFilterMode: 0
   domainList: []
   lockedAllowsEnqueue: 0
-  queueRemoveOnLeave: 0
   transferRule: 0
   rollCallTier: 2
   maxUrlLength: 512

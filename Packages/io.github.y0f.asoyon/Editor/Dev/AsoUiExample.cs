@@ -80,7 +80,6 @@ namespace Asoyon.Editor
             KeyValuePair<string, int> Track(string label, int by) => new KeyValuePair<string, int>(label, by);
             string japanese = language == "de" ? "Japanisch" : "Japanese";
             twin.Tracks(new[] { Track(japanese, 0), Track("English", Mirelle), Track("Korean", Haneul), Track("Thai", Haneul), Track("Dutch", Jorrit) }.Take(3).ToArray());
-            twin.player.cfgTrustedHosts = new[] { "*.githubusercontent.com" };
             twin["AsoDiagnostics.RollCallDone"] = true;
             twin["AsoDiagnostics.RollAnswerCount"] = 12;
             twin["AsoDiagnostics.RollAnswered"] = AsoUiDouble.Answer<int>(id => id != Paloma);

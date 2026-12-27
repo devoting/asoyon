@@ -116,7 +116,7 @@ def front(kind):
                 box(0, 34, 128, 38, 0x6F6290)
                 pane(x, y + 38 * u, x + 128 * u, y + 100 * u, 0x3A3068, 0x77609E, 255, 120)
                 box(0, 100, 128, 106, 0xDDD1EA)
-                for k in (0, 42, 85): 
+                for k in (0, 42, 85):
                     box(k, 38, k + 3, 100, 0x867AA4)
                     dim((x + k * u, y + 38 * u, x + (k + 3) * u, y + 100 * u), 0)
                 for k in range(3):
