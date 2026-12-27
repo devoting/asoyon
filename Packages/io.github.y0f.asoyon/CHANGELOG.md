@@ -6,7 +6,7 @@ All notable changes to this package are listed here. The format follows [Keep a 
 
 ### Fixed
 
-- With shuffle on, a playlist plays every track before it ends. It often stopped early when shuffle was turned on during the playlist, or when a track was picked.
+- With shuffle on, a playlist plays every track before it ends. It often stopped early when shuffle was turned on during the playlist, or when a track was picked. With repeat all, some rounds left out a track.
 - A playlist that starts by itself with shuffle on plays in random order, not from the first track to the last.
 
 ## [0.2.0] - 2026-12-27

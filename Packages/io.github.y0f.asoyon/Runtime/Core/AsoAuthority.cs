@@ -465,10 +465,13 @@ namespace Asoyon.Core
                     return AsoK.RES_OK;
 
                 case AsoK.REQ_PLAY_TRACK:
+                    // The play button after a stop picks the stopped track, and then the round goes on.
+                    bool goesOn = bi[AsoK.I_LIST_INDEX] == a1 && bi[AsoK.I_TRACK_INDEX] == a2
+                        && AsoShuffle.Next(TrackCount(bag, a1), a2, true, bi[AsoK.I_SHUFFLE_SEED], false) != AsoK.SHUFFLE_END;
                     LeaveCurrent(bag, false, false);
                     bi[AsoK.I_HIST_CURSOR] = -1;
                     bi[AsoK.I_LIST_INDEX] = a1;
-                    if ((bi[AsoK.I_FLAGS] & AsoK.F_SHUFFLE) != 0) DrawShuffle(bag, a2);
+                    if ((bi[AsoK.I_FLAGS] & AsoK.F_SHUFFLE) != 0 && !goesOn) DrawShuffle(bag, a2);
                     StartMedia(bag, AsoK.ENTRY_FROM_PLAYLIST, a2, TrackStart(bag, a1, a2));
                     RearmClients(bag);
                     return AsoK.RES_OK;
@@ -1410,7 +1413,11 @@ namespace Asoyon.Core
             if (track == current && count > 1)
             {
                 int after = AsoShuffle.Next(count, track, true, bi[AsoK.I_SHUFFLE_SEED], false);
-                if (after >= 0) track = after;
+                if (after >= 0)
+                {
+                    track = after;
+                    bi[AsoK.I_SHUFFLE_SEED] = AsoShuffle.SeedAt(count, after, bi[AsoK.I_SHUFFLE_SEED]);
+                }
             }
             return track;
         }
