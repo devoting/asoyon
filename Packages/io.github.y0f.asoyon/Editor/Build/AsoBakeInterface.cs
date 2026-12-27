@@ -36,6 +36,7 @@ namespace Asoyon.Editor
 
             AsoUI remote = links.Panels.FirstOrDefault(panel => panel.handheld);
             foreach (AsoUI panel in links.Panels) panel.remote = panel.handheld ? null : remote;
+            foreach (AsoRemote shared in links.Remotes) shared.panel = links.Panels.FirstOrDefault(panel => !panel.handheld);
 
             // Two copies of the shortcuts would cancel each other's key presses, so only the first keeps its keys.
             // The bake must not remove an UdonBehaviour (ASO0016).

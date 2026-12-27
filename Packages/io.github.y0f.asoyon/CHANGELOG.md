@@ -4,6 +4,10 @@ All notable changes to this package are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Added
+
+- A remote that lies in the room, for VR, desktop and phones. Everyone can pick it up and pass it on. Add it with **GameObject > asoyon > Remote**.
+
 ## [0.1.1] - 2026-12-25
 
 ### Fixed

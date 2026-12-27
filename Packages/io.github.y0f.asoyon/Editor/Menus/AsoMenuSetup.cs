@@ -14,6 +14,7 @@ namespace Asoyon.Editor
     public static class AsoMenuSetup
     {
         public const string PrefabPath = AsoAssets.Pkg + "/Runtime/Prefabs/asoyon.prefab";
+        public const string RemotePath = AsoAssets.Pkg + "/Runtime/Prefabs/Parts/Shared Remote.prefab";
         public const string PresetFolder = AsoAssets.Pkg + "/Runtime/Prefabs/Presets";
         public const string SchedulerName = "AsoyonScheduler";
 
@@ -40,6 +41,31 @@ namespace Asoyon.Editor
 
         [MenuItem(Menu + "Pickup Screen", false, 35)]
         private static void PickupScreen(MenuCommand command) { Create(Preset("Pickup Screen"), command); }
+
+        [MenuItem(Menu + "Remote", false, 50)]
+        private static void Remote(MenuCommand command)
+        {
+            if (command.context != null && Selection.objects.Length > 1 && command.context != Selection.objects[0]) return;
+            GameObject remote = CreateRemote(command.context as GameObject);
+            EditorApplication.delayCall += () => Selection.activeGameObject = remote;
+        }
+
+        // The remote finds the only player in the scene, or the one it lies under.
+        public static GameObject CreateRemote(GameObject parent)
+        {
+            GameObject remote = (GameObject)PrefabUtility.InstantiatePrefab(AsoAssets.Load<GameObject>(RemotePath));
+            StageUtility.PlaceGameObjectInCurrentStage(remote);
+            PrefabStage stage = PrefabStageUtility.GetCurrentPrefabStage();
+            if (parent == null && stage != null) parent = stage.prefabContentsRoot;
+            Place(remote.transform, SceneView.lastActiveSceneView);
+            // The origin is the middle of the remote, and it must not start in the ground.
+            remote.transform.position += Vector3.up * 0.02f;
+            // Last, so that a table with a scale of its own does not stretch it.
+            if (parent != null) remote.transform.SetParent(parent.transform, true);
+            GameObjectUtility.EnsureUniqueNameForSibling(remote);
+            Undo.RegisterCreatedObjectUndo(remote, "Create asoyon remote");
+            return remote;
+        }
 
         public static string Preset(string name)
         {

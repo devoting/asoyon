@@ -283,6 +283,24 @@ namespace Asoyon.Tests
             Assert.AreSame(player, area.player);
         }
 
+        [Test]
+        public void ASharedRemoteWorksThePanelOfTheOnlyPlayer()
+        {
+            AsoConfig config = scene.Add();
+            AsoPlayer player = config.GetComponentInChildren<AsoPlayer>(true);
+            AsoUI wall = config.GetComponentsInChildren<AsoUI>(true).Single(panel => !panel.handheld);
+            GameObject table = new GameObject("Table");
+            table.transform.localScale = new Vector3(2f, 0.1f, 1f);
+            AsoRemote remote = AsoMenuSetup.CreateRemote(table).GetComponent<AsoRemote>();
+            Assert.AreEqual(0f, Vector3.Distance(Vector3.one, remote.transform.lossyScale), 0.0001f, "a table does not stretch it");
+            scene.Bake();
+            Assert.AreSame(player, remote.player);
+            Assert.AreSame(wall, remote.panel);
+            Assert.IsNotNull(remote.pickup);
+            Assert.IsNotNull(remote.sync);
+            Assert.AreEqual(6, remote.GetComponentsInChildren<UnityEngine.UI.Button>().Count(key => key.onClick.GetPersistentEventCount() == 1 && key.onClick.GetPersistentTarget(0) != null));
+        }
+
         private static GameObject Under(Component parent, string name)
         {
             GameObject child = new GameObject(name);

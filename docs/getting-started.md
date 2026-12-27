@@ -15,6 +15,7 @@ Choose **GameObject > asoyon**, then one of these:
 | Multi-screen | Three screens |
 | Mobile-first | Highest resolution 720p on PC and 480p on Quest and phones, until a viewer changes it. Does not share the video with avatars |
 | Pickup Screen | A small screen that players can pick up. The controls and speakers move with it |
+| Remote | A remote for a player that is already in the scene. Put it on a table. With several players in the scene, set the **Player** of its component **Aso Remote** |
 
 The first player also adds the object `AsoyonScheduler` to the scene. VRChat allows each viewer one video load every five seconds for the whole world, and this object hands out the turns. Keep exactly one.
 
@@ -59,6 +60,7 @@ Then test with **Build & Test** or a private upload, on every device you support
 - Set **Colours** to **World**, **Dark** or **Light**. World shows the colours you picked, and the choice changes the panels only for that viewer.
 - Stop following the others with **Follow shared playback**, and pause or seek alone.
 - In VR, turn on a remote for the left or right hand with **Remote hand**.
+- Pick up the remote, if the world has one, and pass it on. Use it to play or pause: click on desktop, pull the trigger in VR. On desktop, Page Down and Page Up go to the next and the previous video while you hold it. A remote that is left behind returns to its place after a minute or two.
 
 On desktop these keys work within 10 metres of a screen:
 

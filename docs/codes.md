@@ -72,7 +72,7 @@ The player draws the video into Custom Render Textures. One of them was deleted,
 
 **Something belongs to no player.** Error. The build stops.
 
-A screen, speaker, control panel, Aso Area or Aso Graph Bridge does not know which player it belongs to, or its player is not in this scene. With one player in the scene it finds that player by itself. With more players you have to choose.
+A screen, speaker, control panel, remote, Aso Area or Aso Graph Bridge does not know which player it belongs to, or its player is not in this scene. With one player in the scene it finds that player by itself. With more players you have to choose.
 
 **What to do:** Press **Select** and set **Player** in the inspector, or make the object a child of the player.
 

@@ -60,7 +60,7 @@ namespace Asoyon.Editor
             Debug.Log("[asoyon] Built the interface prefabs.");
         }
 
-        private static void Save(GameObject root, string path)
+        internal static void Save(GameObject root, string path)
         {
             PrefabUtility.SaveAsPrefabAsset(root, path, out bool saved);
             UnityEngine.Object.DestroyImmediate(root);
@@ -184,7 +184,7 @@ namespace Asoyon.Editor
         }
 
         // The origin is the top left corner.
-        private static RectTransform Surface(GameObject parent, string name, float w, float h, float scale, Vector3 position)
+        internal static RectTransform Surface(GameObject parent, string name, float w, float h, float scale, Vector3 position)
         {
             RectTransform rect = Sheet(parent, name, w, h, scale, position);
             rect.gameObject.AddComponent<GraphicRaycaster>();

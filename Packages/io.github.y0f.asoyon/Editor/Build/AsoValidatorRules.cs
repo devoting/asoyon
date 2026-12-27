@@ -176,6 +176,7 @@ namespace Asoyon.Editor
             foreach (AsoUI panel in scene.Behaviours.OfType<AsoUI>()) Stray(scene, panel, "control panel", scene.Owner(panel, panel.player), panel.player);
             foreach (AsoGraphBridge bridge in scene.Behaviours.OfType<AsoGraphBridge>()) Stray(scene, bridge, "graph bridge", scene.Owner(bridge, bridge.player), bridge.player);
             foreach (AsoArea area in scene.Behaviours.OfType<AsoArea>()) Stray(scene, area, "area", scene.Owner(area, area.player), area.player);
+            foreach (AsoRemote remote in scene.Behaviours.OfType<AsoRemote>()) Stray(scene, remote, "remote", scene.Owner(remote, remote.player), remote.player);
         }
 
         private static void Stray(AsoValidatorScene scene, Component item, string kind, AsoConfig owner, Component reference)

@@ -25,7 +25,10 @@
 - Varias pantallas, vídeo 3D y 360, y una textura de vídeo compartida para otros shaders.
 - Controles propios para escritorio, VR y móviles, en 19 idiomas. Solo el inglés está revisado. Los demás son borradores que cada espectador puede elegir en los ajustes.
 - Una revisión de la escena antes de cada compilación. Un error detiene la compilación. Cada mensaje tiene un código, y la [lista de códigos](docs/codes.md) lo explica.
-- Una sala de demostración para importar y usar como base.
+- Incluye un mando opcional que cualquiera puede coger y pasar a otros.
+- Una sala de demostración opcional, aparte del reproductor.
+
+<img src=".github/remote.jpg" width="240" alt="El mando de asoyon">
 
 ## ¿Por qué asoyon?
 
